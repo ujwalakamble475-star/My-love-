@@ -1,0 +1,603 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 50%, #1a040b 0%, #030001 100%);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Ambient Romantic Cinematic Haze */
+        .ambient-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: 1;
+            opacity: 0.22;
+            transform: translate3d(0,0,0);
+            will-change: transform;
+        }
+
+        .glow-1 {
+            width: 450px;
+            height: 450px;
+            background: #5c071e;
+            top: 20%;
+            left: -10%;
+            animation: luxuryFloatOne 16s infinite alternate ease-in-out;
+        }
+
+        .glow-2 {
+            width: 480px;
+            height: 480px;
+            background: #2b010c;
+            bottom: 10%;
+            right: -10%;
+            animation: luxuryFloatTwo 18s infinite alternate ease-in-out;
+        }
+
+        @keyframes luxuryFloatOne {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(30px, 40px, 0) scale(1.05); }
+        }
+
+        @keyframes luxuryFloatTwo {
+            0% { transform: translate3d(0, 0, 0) scale(1.05); }
+            100% { transform: translate3d(-30px, -20px, 0) scale(0.95); }
+        }
+
+        /* Subtle Sparkle Overlays */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(rgba(255, 182, 193, 0.03) 1px, transparent 0),
+                radial-gradient(rgba(255, 255, 255, 0.02) 1.5px, transparent 0);
+            background-size: 60px 60px, 90px 90px;
+            z-index: 2;
+            transform: translate3d(0,0,0);
+            animation: backgroundFlow 50s infinite linear;
+        }
+
+        @keyframes backgroundFlow {
+            from { background-position: 0 0, 0 0; }
+            to { background-position: 60px 120px, 180px 360px; }
+        }
+
+        /* Side-by-Side Premium White Flower Decoration Garlands */
+        .floral-side-decor {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 24px;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4)) sepia(0.1);
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .decor-left { left: 15px; animation: gentleSway 5s infinite ease-in-out alternate; }
+        .decor-right { right: 15px; animation: gentleSway 5s infinite ease-in-out alternate-reverse; }
+
+        @keyframes gentleSway {
+            0% { transform: translateY(0) rotate(-2deg); }
+            100% { transform: translateY(10px) rotate(2deg); }
+        }
+
+        /* Ambient Cascading White Petals Layer */
+        .falling-petals-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .petal {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            pointer-events: none;
+            animation: driftDown 8s infinite linear;
+        }
+
+        @keyframes driftDown {
+            0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(105vh) translateX(60px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Cinematic Premium Hanging Hearts Container */
+        .hanging-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 220px;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .hanging-heart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: top center;
+            animation: heartSwing 4s infinite ease-in-out alternate;
+        }
+
+        .hanging-string {
+            width: 1px;
+            background: linear-gradient(to bottom, rgba(255, 182, 193, 0) 0%, rgba(255, 255, 255, 0.25) 100%);
+        }
+
+        .heart-node {
+            font-size: 16px;
+            filter: drop-shadow(0 0 8px rgba(255, 182, 193, 0.5));
+            margin-top: -2px;
+        }
+
+        .h1 { height: 100px; animation-delay: 0s; }
+        .h2 { height: 140px; animation-delay: -0.8s; }
+        .h3 { height: 110px; animation-delay: -1.5s; }
+        .h4 { height: 150px; animation-delay: -0.3s; }
+        .h5 { height: 105px; animation-delay: -1.1s; }
+
+        @keyframes heartSwing {
+            0% { transform: rotate(-5deg); }
+            100% { transform: rotate(5deg); }
+        }
+
+        /* Romantic Gate Transition Frame */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #030001;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .envelope-wrap {
+            animation: gentleRise 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        @keyframes gentleRise {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .start-btn {
+            padding: 16px 55px;
+            font-size: 13px;
+            background: linear-gradient(135deg, #ffffff 0%, #fff2f4 100%);
+            color: #150207;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            box-shadow: 0 15px 35px rgba(92, 7, 30, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .start-btn:active { transform: scale(0.96); }
+
+        /* Intro Canvas Configuration */
+        #grand-intro-zone {
+            position: absolute;
+            z-index: 20;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            display: none;
+            opacity: 0;
+            transform: scale3d(0.97, 0.97, 1);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .grand-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+        }
+
+        /* HIGH-END LUXURY STATIONERY SLATE SHEET */
+        .card {
+            background: rgba(15, 4, 8, 0.6); 
+            border: 1px solid rgba(255, 255, 255, 0.12); 
+            backdrop-filter: blur(30px) saturate(140%);
+            -webkit-backdrop-filter: blur(30px) saturate(140%);
+            padding: 45px 35px 50px 35px; /* Balanced for bottom details */
+            border-radius: 24px;
+            box-shadow: 0 40px 95px rgba(0, 0, 0, 0.85);
+            text-align: center;
+            width: 88%;
+            max-width: 390px;
+            height: 500px; 
+            position: relative;
+            z-index: 10;
+            display: none;
+            opacity: 0;
+            transform: translate3d(0, 25px, 0) scale3d(0.98, 0.98, 1);
+            will-change: transform, opacity;
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Card Native Floral Overlay Accents */
+        .card::before {
+            content: '🌸';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 16px;
+            opacity: 0.35;
+        }
+        .card::after {
+            content: '🌸';
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 16px;
+            opacity: 0.35;
+        }
+
+        /* CHOTI FLOWER GARLAND IN EMPTY BOTTOM SPACE */
+        .card-bottom-flowers {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            font-size: 14px;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0.85;
+            letter-spacing: 3px;
+            z-index: 12;
+            filter: drop-shadow(0 2px 8px rgba(255, 182, 193, 0.3));
+        }
+
+        /* Strict Geometric Dimension Guard */
+        .text-container {
+            height: 270px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .message-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px; 
+            line-height: 1.85;
+            color: rgba(255, 250, 240, 0.98); 
+            font-style: italic;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Soft Pulsing Typography Element */
+        .message-text::after, .grand-title::after {
+            content: '🤍';
+            font-size: 12px;
+            animation: softPulse 1.2s infinite ease-in-out;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        @keyframes softPulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+        /* Absolute Ground Locked Action Tray */
+        .btn-container {
+            display: none;
+            justify-content: center;
+            gap: 15px;
+            position: absolute;
+            bottom: 45px; /* Lifted slightly above the flower line */
+            left: 0;
+            width: 100%;
+            padding: 0 35px;
+            height: 55px;
+            opacity: 0;
+            transform: translate3d(0, 15px, 0);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform, opacity;
+        }
+
+        button.choice-btn {
+            padding: 12px 42px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yes-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #f7f7f7 100%);
+            color: #12050a;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+
+        #yes-btn:active { transform: scale(0.96); }
+
+        #no-btn {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: absolute;
+            right: 35px;
+            transition: left 0.25s cubic-bezier(0.25, 1, 0.5, 1), top 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Outro Content Dynamic Terminal Canvas */
+        .success-content {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate3d(-50%, -50%, 0) scale3d(0.96, 0.96, 1);
+            width: 85%;
+            animation: pureLetterIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pureLetterIn {
+            to { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1); }
+        }
+
+        .heart {
+            font-size: 50px;
+            color: #ffffff;
+            margin-bottom: 18px;
+            animation: luxuryHeartPulse 1.1s infinite alternate cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        @keyframes luxuryHeartPulse { to { transform: scale(1.1); } }
+
+        .credits {
+            margin-top: 45px;
+            font-size: 9px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.18);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+            letter-spacing: 0.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="particles"></div>
+
+    <div class="falling-petals-container" id="petals-canvas"></div>
+
+    <div class="floral-side-decor decor-left">
+        <div>🤍</div><div>💮</div><div>🤍</div><div>💮</div><div>🤍</div>
+    </div>
+    <div class="floral-side-decor decor-right">
+        <div>🤍</div><div>💮</div><div>🤍</div><div>💮</div><div>🤍</div>
+    </div>
+
+    <div class="hanging-container">
+        <div class="hanging-heart h1"><div class="hanging-string h1"></div><div class="heart-node">🤍</div></div>
+        <div class="hanging-heart h2"><div class="hanging-string h2"></div><div class="heart-node">💖</div></div>
+        <div class="hanging-heart h3"><div class="hanging-string h3"></div><div class="heart-node">🤍</div></div>
+        <div class="hanging-heart h4"><div class="hanging-string h4"></div><div class="heart-node">💗</div></div>
+        <div class="hanging-heart h5"><div class="hanging-string h5"></div><div class="heart-node">🤍</div></div>
+    </div>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="start-overlay">
+        <div class="envelope-wrap">
+            <div style="font-family: 'Playfair Display', serif; font-style: italic; color: #ffffff; margin-bottom: 30px; font-size: 17px; letter-spacing: 0.05em; opacity: 0.85;">A special message awaits you... ✨</div>
+            <button class="start-btn" onclick="initiateProtocol()">Open Letter</button>
+        </div>
+    </div>
+
+    <div id="grand-intro-zone">
+        <h1 class="grand-title" id="intro-headline"></h1>
+    </div>
+
+    <div class="card" id="display-card">
+        
+        <div class="card-bottom-flowers">🌸💮🌸💮🌸</div>
+
+        <div id="main-content">
+            <div class="text-container">
+                <p class="message-text" id="script-text"></p>
+            </div>
+            <div class="btn-container" id="interaction-zone">
+                <button class="choice-btn" id="yes-btn" onclick="triggerSuccess()">Yes</button>
+                <button class="choice-btn" id="no-btn" onmouseover="dodgeButton()" onclick="dodgeButton()">No</button>
+            </div>
+        </div>
+
+        <div class="success-content" id="success-zone">
+            <div class="heart">🤍</div>
+            <h1 style="font-size: 24px; margin-bottom: 12px; font-family:'Playfair Display', serif; font-weight: 500; color: #ffffff;">Forever Yours 💖</h1>
+            <p style="color: rgba(255, 255, 255, 0.75); font-size: 14px; line-height: 1.75; font-family: 'Poppins', sans-serif;">
+                Thank you for being you. ✨ <br>
+                Ab baaki ki baatein direct chat par... 🥰
+            </p>
+            <div class="credits">Made with love</div>
+        </div>
+    </div>
+
+    <script>
+        const timeline = [
+            { text: "Scrolling through our endless chats... those cute little fights 🤭, your sweet anger 🥰, and your beautiful smile. Every small thing about you has become my favorite routine ✨❤️." },
+            { text: "I don't just love talking to you, Anju... 🥺 I love how effortlessly you make my world a million times better just by being in it 🌎✨." },
+            { text: "You are absolutely perfect to me 🌹. Will you step out of these chat screens and write a beautiful forever story with me? 💍✨" }
+        ];
+
+        let currentStage = 0;
+        const music = document.getElementById('bg-music');
+
+        // Dynamic Generation Core for Floating White Petals
+        function spawnPetals() {
+            const canvas = document.getElementById('petals-canvas');
+            const totalPetals = 15;
+            
+            for(let i=0; i<totalPetals; i++) {
+                let petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.innerText = Math.random() > 0.4 ? '💮' : '🤍';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDelay = (Math.random() * 8) + 's';
+                petal.style.fontSize = (Math.random() * 8 + 10) + 'px';
+                canvas.appendChild(petal);
+            }
+        }
+
+        function initiateProtocol() {
+            music.volume = 0.35;
+            music.play().catch(() => {});
+            spawnPetals();
+
+            const overlay = document.getElementById('start-overlay');
+            overlay.style.opacity = 0;
+            
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                
+                const introZone = document.getElementById('grand-intro-zone');
+                const introHeadline = document.getElementById('intro-headline');
+                
+                introZone.style.display = 'block';
+                setTimeout(() => { introZone.style.opacity = 1; introZone.style.transform = 'scale3d(1,1,1)'; }, 50);
+                
+                typeWriterEffect(introHeadline, "For my love Anju... 🤍", 120, () => {
+                    setTimeout(() => {
+                        introZone.style.opacity = 0;
+                        introZone.style.transform = 'scale3d(1.03, 1.03, 1)';
+                        setTimeout(() => {
+                            introZone.style.display = 'none';
+                            revealProposalCard();
+                        }, 700);
+                    }, 1800);
+                });
+            }, 500);
+        }
+
+        function revealProposalCard() {
+            const card = document.getElementById('display-card');
+            card.style.display = 'block';
+            setTimeout(() => {
+                card.style.opacity = 1;
+                card.style.transform = 'translate3d(0,0,0) scale3d(1,1,1)';
+                setTimeout(executeStage, 700);
+            }, 100);
+        }
+
+        function executeStage() {
+            if (currentStage < timeline.length) {
+                const currentData = timeline[currentStage];
+                const textDisplay = document.getElementById('script-text');
+                
+                typeWriterEffect(textDisplay, currentData.text, 95, () => {
+                    if (currentStage === timeline.length - 1) {
+                        setTimeout(() => {
+                            const btnZone = document.getElementById('interaction-zone');
+                            btnZone.style.display = 'flex';
+                            setTimeout(() => {
+                                btnZone.style.opacity = 1;
+                                btnZone.style.transform = 'translate3d(0,0,0)';
+                            }, 50);
+                        }, 400);
+                    } else {
+                        currentStage++;
+                        setTimeout(executeStage, 3800); 
+                    }
+                });
+            }
+        }
+
+        function typeWriterEffect(element, text, speed, callback) {
+            element.innerHTML = "";
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        function dodgeButton() {
+            const noBtn = document.getElementById('no-btn');
+            const card = document.getElementById('display-card');
+            
+            const maxX = card.clientWidth - noBtn.clientWidth - 40;
+            const maxY = card.clientHeight - noBtn.clientHeight - 80;
+            
+            const randomX = Math.floor(Math.random() * maxX) + 10;
+            const randomY = Math.floor(Math.random() * (maxY - 280)) + 280; 
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function triggerSuccess() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('success-zone').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
